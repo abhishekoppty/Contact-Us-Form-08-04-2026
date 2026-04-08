@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left">
+            <h1>Contact Us</h1>
+            <p>Let us know how we can help.</p>
+        </div>
+
+        <div class="right">
+            <div class="content">
+                <input type="text" id="name" placeholder="Name">
+                <input type="email" id="email" placeholder="Your Email Address"> 
+            </div>
+
+            <div class="content">
+                <select>
+                    <option>Type of Inquiry</option>
+                    <option>Sales</option>
+                    <option>IT</option>
+                </select>
+            </div>
+
+            <div class="content">
+                <input type="text" placeholder="Comapny">
+            </div>
+
+            <div class="content">
+                <select>
+                    <option>India</option>
+                    <option>Australia</option>
+                    <option>US</option>
+                </select>
+            </div>
+
+            <div class="content">
+                <textarea placeholder="Your Message"></textarea>
+            </div>
+
+            <div class="check">
+                <input type="checkbox" id="agree">
+                By submitting this form, I understand that my data will be processed by WNS(Holdings) Ltd.
+                as indicated above and described in the <span>Privacy Policy. *This is a required field.</span>
+            </div>
+
+            <div class="captcha" onclick="toggleCaptcha()">
+                <div id="captchaBox" class="box"></div>
+                I'm not a robot
+            </div>
+
+            <button onclick="validateForm()">Submit</button>
+        </div>
+    </div>
+
+    <script>
+        let captchaChecked = false;
+
+        function toggleCaptcha() {
+            const box = document.getElementById("captchaBox");
+            captchaChecked = !captchaChecked;
+            box.innerHTML = captchaChecked ? "&#10003;" : "";
+        }
+
+        function validateForm() {
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const agree = document.getElementById("agree").checked;
+
+            const namePattern = /^[A-Za-z]{3,}$/;
+        
+            if (name === "") {
+                alert("Name is required");
+                return;
+            }
+
+            if(!namePattern.test(name)) {
+                alert("Name must contain only letters and atleast 3 characters");
+                return;
+            }
+
+            if(email === ""){
+                alert("Email is required");
+                return;
+            }
+
+            if(!(email.includes("@") && email.includes("."))){
+                alert("Enter valid email");
+                return;
+            }
+
+            if(!agree){
+                alert("Agree field is required");
+                return;
+            }
+
+            if(!captchaChecked){
+                alert("Please verify that you are not a robot");
+                return;
+            }
+
+            alert("Form submitted successfully");
+        }
+
+    </script>
+</body>
+</html>
